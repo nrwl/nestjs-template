@@ -5,8 +5,11 @@
 A production-ready NestJS REST API starter powered by Nx - built for teams who want a solid monorepo foundation with shared types, module boundaries, and Docker support from day one.
 
 The API builds with the oxc toolchain (tsdown, powered by rolldown + the oxc transformer), orchestrated by Nx. tsdown reads `apps/api/tsconfig.app.json`, so `experimentalDecorators` and `emitDecoratorMetadata` are honored - NestJS dependency injection and route reflection keep working with `reflect-metadata`.
+
 <!-- BEGIN: nx-cloud -->
+
 🚀 If you haven't connected to Nx Cloud yet, [complete your setup here](https://cloud.nx.app/get-started). Get faster builds with remote caching, distributed task execution, and self-healing CI. [See how your workspace can benefit](#nx-cloud).
+
 <!-- END: nx-cloud -->
 
 ## Quick Start
@@ -141,7 +144,7 @@ Enforce architectural rules at lint time. A `scope:api` library can never accide
 The `apps/api/Dockerfile` uses a multi-stage build:
 
 1. **builder** - installs all deps, builds with `nx run api:prune` (the oxc/tsdown build plus a pruned lockfile and workspace modules)
-2. **runner** - minimal Node 22 Alpine image with only production deps
+2. **runner** - minimal Node 24 Alpine image with only production deps
 
 ```sh
 docker build -f apps/api/Dockerfile -t nestjs-api .
